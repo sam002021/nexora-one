@@ -1,0 +1,9 @@
+{
+  "appId": "com.nexoraone.app",
+  "appName": "NEXORA ONE",
+  "webDir": "static",
+  "server": {
+    "url": "http://10.0.2.2:8000",
+    "cleartext": true
+  }
+}

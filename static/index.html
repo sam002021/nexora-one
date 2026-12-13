@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>NEXORA ONE — AI Business Operating System</title>
+  <link rel="manifest" href="/static/manifest.json" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- AUTH / LANDING -->
+  <section id="auth-screen" class="auth-wrap">
+    <div class="brand-hero">
+      <span class="brand-badge">AI Business Operating System</span>
+      <h1>NEXORA ONE</h1>
+      <div class="brand-tagline">Business. Intelligence. Forward.</div>
+      <p>
+        Run your customers, sales, GST-ready invoicing, expenses, inventory, and operations in one unified platform —
+        powered by verified SQL/Python analytics and NEXORA Intelligence.
+      </p>
+      <div class="feature-pills">
+        <span>Starter • Growth • Enterprise</span>
+        <span>GST & Multi-Currency</span>
+        <span>Verified AI Insights</span>
+        <span>Multi-Tenant Isolation</span>
+      </div>
+    </div>
+
+    <div class="auth-card">
+      <div class="tabs">
+        <button class="tab-btn active" id="tab-login" onclick="switchAuthTab('login')">Sign In</button>
+        <button class="tab-btn" id="tab-register" onclick="switchAuthTab('register')">Create Organisation</button>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" id="login-email" required placeholder="founder@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" id="login-password" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In to NEXORA ONE</button>
+        <button type="button" class="btn btn-secondary" style="width:100%; margin-top:8px;" onclick="demoLogin()">
+          Try Live Demo Sandbox (1-Tap)
+        </button>
+      </form>
+
+      <form id="register-form" class="hidden" onsubmit="handleRegister(event)">
+        <div class="form-group">
+          <label>Your Full Name</label>
+          <input type="text" id="reg-name" required placeholder="Aarav Sharma" />
+        </div>
+        <div class="form-group">
+          <label>Organisation Name</label>
+          <input type="text" id="reg-org" required placeholder="Apex Retail Pvt Ltd" />
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label>Experience Mode</label>
+            <select id="reg-exp">
+              <option value="starter">Starter (Solo / Small)</option>
+              <option value="growth">Growth (Multi-Team)</option>
+              <option value="enterprise">Enterprise</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Industry</label>
+            <select id="reg-industry">
+              <option value="retail">Retail</option>
+              <option value="ecommerce">E-commerce</option>
+              <option value="food_restaurant">Food & Restaurants</option>
+              <option value="it_services">IT Services</option>
+              <option value="consulting">Consulting</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="logistics">Logistics & Supply Chain</option>
+              <option value="healthcare">Healthcare Admin</option>
+              <option value="construction">Construction</option>
+              <option value="agencies">Agencies</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-2">
+          <div class="form-group">
+            <label>Currency</label>
+            <select id="reg-currency">
+              <option value="INR">INR (₹)</option>
+              <option value="USD">USD ($)</option>
+              <option value="EUR">EUR (€)</option>
+              <option value="GBP">GBP (£)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Tax Regime</label>
+            <select id="reg-tax">
+              <option value="GST">GST (India)</option>
+              <option value="VAT">VAT</option>
+              <option value="SALES_TAX">Sales Tax</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Work Email</label>
+          <input type="email" id="reg-email" required placeholder="you@company.com" />
+        </div>
+        <div class="form-group">
+          <label>Password (min 6 chars)</label>
+          <input type="password" id="reg-password" required minlength="6" placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Launch NEXORA ONE Workspace</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- MAIN APP -->
+  <section id="app-shell" class="app-shell hidden">
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">NEXORA ONE</div>
+        <div class="sidebar-sub">Business. Intelligence. Forward.</div>
+        <nav>
+          <button class="nav-btn active" data-view="dashboard" onclick="showView('dashboard')">Dashboard</button>
+          <button class="nav-btn" data-view="intelligence" onclick="showView('intelligence')">NEXORA Intelligence</button>
+          <button class="nav-btn" data-view="crm" onclick="showView('crm')">CRM & Leads</button>
+          <button class="nav-btn" data-view="sales" onclick="showView('sales')">Products & Sales</button>
+          <button class="nav-btn" data-view="finance" onclick="showView('finance')">Finance & GST</button>
+          <button class="nav-btn" data-view="operations" onclick="showView('operations')">Tasks & CSV Import</button>
+          <button class="nav-btn" data-view="settings" onclick="showView('settings')">Org Settings & Audit</button>
+        </nav>
+      </div>
+      <div>
+        <button class="nav-btn" onclick="logout()" style="color:#fca5a5;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div>
+          <strong id="topbar-org">Organisation</strong>
+          <span id="topbar-meta" class="org-pill">Starter • Retail</span>
+        </div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <button class="btn btn-secondary btn-sm" onclick="loadDemoData()">Load Demo Data</button>
+          <button class="btn btn-secondary btn-sm" onclick="showView('settings')">Settings</button>
+          <button class="btn btn-secondary btn-sm" onclick="logout()">Sign Out</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- DASHBOARD -->
+        <div id="view-dashboard">
+          <div class="grid grid-kpi" id="kpi-cards"></div>
+          <div class="grid grid-2" style="margin-top:16px;">
+            <div class="card">
+              <h3 style="margin-top:0;">Unpaid & Overdue Receivables</h3>
+              <div id="dash-receivables" class="table-wrap"></div>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Low-Stock Alerts</h3>
+              <div id="dash-inventory" class="table-wrap"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEXORA INTELLIGENCE -->
+        <div id="view-intelligence" class="hidden">
+          <div class="ai-box">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+              <div>
+                <h2 style="margin:0;">NEXORA INTELLIGENCE</h2>
+                <div style="font-size:13px; color:var(--muted);">Verified SQL & Python Business Analyst • Zero Fabricated Metrics</div>
+              </div>
+              <span id="ai-status-pill" class="org-pill">Checking AI...</span>
+            </div>
+            <div id="suggested-chips" class="chip-row"></div>
+            <form onsubmit="askAI(event)" style="display:flex; gap:8px;">
+              <input type="text" id="ai-question" required placeholder="Ask anything: Why did profit change? Which invoices are overdue? What is low in stock?" />
+              <button type="submit" class="btn btn-primary" id="ai-submit-btn">Analyze</button>
+            </form>
+            <div id="ai-response-area"></div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Recent Analysis History</h3>
+            <div id="ai-history-list"></div>
+          </div>
+        </div>
+
+        <!-- CRM & LEADS -->
+        <div id="view-crm" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Add Customer</h3>
+              <form onsubmit="createCustomer(event)">
+                <div class="form-group"><label>Name *</label><input id="cust-name" required /></div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Email</label><input id="cust-email" type="email" /></div>
+                  <div class="form-group"><label>Phone</label><input id="cust-phone" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Company</label><input id="cust-company" /></div>
+                  <div class="form-group"><label>GSTIN (Optional)</label><input id="cust-gstin" /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Save Customer</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Add Lead</h3>
+              <form onsubmit="createLead(event)">
+                <div class="form-group"><label>Lead Name *</label><input id="lead-name" required /></div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Company</label><input id="lead-company" /></div>
+                  <div class="form-group"><label>Est. Value</label><input id="lead-value" type="number" step="0.01" value="0" /></div>
+                </div>
+                <div class="form-group">
+                  <label>Stage</label>
+                  <select id="lead-stage">
+                    <option value="new">New</option>
+                    <option value="qualified">Qualified</option>
+                    <option value="proposal">Proposal</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" type="submit">Save Lead</button>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Customers</h3>
+            <div id="customers-table" class="table-wrap"></div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Sales Pipeline (Leads)</h3>
+            <div id="leads-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- PRODUCTS & SALES -->
+        <div id="view-sales" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Add Product / Service</h3>
+              <form onsubmit="createProduct(event)">
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Name *</label><input id="prod-name" required /></div>
+                  <div class="form-group"><label>SKU</label><input id="prod-sku" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Unit Price *</label><input id="prod-price" type="number" step="0.01" required /></div>
+                  <div class="form-group"><label>Cost Price</label><input id="prod-cost" type="number" step="0.01" value="0" /></div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Stock Qty</label><input id="prod-stock" type="number" step="0.01" value="10" /></div>
+                  <div class="form-group"><label>Tax % (GST)</label><input id="prod-tax" type="number" step="0.01" value="18" /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Add to Catalogue</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Create Sales Order (Auto-Invoices)</h3>
+              <form onsubmit="createOrder(event)">
+                <div class="form-group"><label>Customer *</label><select id="order-customer" required></select></div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Product/Service *</label><select id="order-product" required></select></div>
+                  <div class="form-group"><label>Quantity *</label><input id="order-qty" type="number" step="0.01" min="0.01" value="1" required /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Confirm Order & Generate GST Invoice</button>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Catalogue & Inventory</h3>
+            <div id="products-table" class="table-wrap"></div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Recent Orders</h3>
+            <div id="orders-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- FINANCE & GST -->
+        <div id="view-finance" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Create Quick GST Invoice</h3>
+              <form onsubmit="createInvoice(event)">
+                <div class="form-group"><label>Customer *</label><select id="inv-customer" required></select></div>
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Subtotal *</label><input id="inv-subtotal" type="number" step="0.01" required /></div>
+                  <div class="form-group"><label>GST %</label><input id="inv-tax" type="number" step="0.01" value="18" /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Issue Invoice</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Record Expense</h3>
+              <form onsubmit="createExpense(event)">
+                <div class="grid grid-2">
+                  <div class="form-group"><label>Category *</label><input id="exp-cat" required placeholder="Rent, Logistics, Payroll..." /></div>
+                  <div class="form-group"><label>Amount *</label><input id="exp-amount" type="number" step="0.01" required /></div>
+                </div>
+                <div class="form-group"><label>Vendor / Description</label><input id="exp-vendor" /></div>
+                <button class="btn btn-primary" type="submit">Save Expense</button>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Invoices & Payments</h3>
+            <div id="invoices-table" class="table-wrap"></div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Expenses</h3>
+            <div id="expenses-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- OPERATIONS & CSV -->
+        <div id="view-operations" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Add Task / Follow-up</h3>
+              <form onsubmit="createTask(event)">
+                <div class="form-group"><label>Task Title *</label><input id="task-title" required /></div>
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Priority</label>
+                    <select id="task-priority">
+                      <option value="high">High</option>
+                      <option value="medium" selected>Medium</option>
+                      <option value="low">Low</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>Due Date</label><input id="task-due" type="date" /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Create Task</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Import CSV Data</h3>
+              <form onsubmit="importCSV(event)">
+                <div class="form-group">
+                  <label>Target Module</label>
+                  <select id="csv-entity">
+                    <option value="customers">Customers (requires: name)</option>
+                    <option value="products">Products (requires: name, unit_price)</option>
+                    <option value="expenses">Expenses (requires: category, amount)</option>
+                  </select>
+                </div>
+                <div class="form-group"><label>CSV File</label><input id="csv-file" type="file" accept=".csv" required /></div>
+                <button class="btn btn-primary" type="submit">Upload & Import</button>
+              </form>
+            </div>
+          </div>
+          <div class="card" style="margin-top:16px;">
+            <h3 style="margin-top:0;">Tasks & Follow-ups</h3>
+            <div id="tasks-table" class="table-wrap"></div>
+          </div>
+        </div>
+
+        <!-- SETTINGS & AUDIT -->
+        <div id="view-settings" class="hidden">
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 style="margin-top:0;">Organisation Configuration</h3>
+              <form onsubmit="saveOrgSettings(event)">
+                <div class="form-group"><label>Organisation Name</label><input id="set-org" required /></div>
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Experience Mode</label>
+                    <select id="set-exp">
+                      <option value="starter">Starter</option>
+                      <option value="growth">Growth</option>
+                      <option value="enterprise">Enterprise</option>
+                    </select>
+                  </div>
+                  <div class="form-group">
+                    <label>Industry</label>
+                    <select id="set-ind">
+                      <option value="retail">Retail</option>
+                      <option value="ecommerce">E-commerce</option>
+                      <option value="food_restaurant">Food & Restaurants</option>
+                      <option value="it_services">IT Services</option>
+                      <option value="consulting">Consulting</option>
+                      <option value="manufacturing">Manufacturing</option>
+                      <option value="logistics">Logistics</option>
+                      <option value="healthcare">Healthcare Admin</option>
+                      <option value="construction">Construction</option>
+                      <option value="agencies">Agencies</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="grid grid-2">
+                  <div class="form-group">
+                    <label>Currency</label>
+                    <select id="set-curr">
+                      <option value="INR">INR</option>
+                      <option value="USD">USD</option>
+                      <option value="EUR">EUR</option>
+                      <option value="GBP">GBP</option>
+                    </select>
+                  </div>
+                  <div class="form-group"><label>GSTIN / Tax ID</label><input id="set-gstin" placeholder="22AAAAA0000A1Z5" /></div>
+                </div>
+                <button class="btn btn-primary" type="submit">Save Configuration</button>
+              </form>
+            </div>
+            <div class="card">
+              <h3 style="margin-top:0;">Security Audit Trail</h3>
+              <div id="audit-table" class="table-wrap"></div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+
+    <nav class="mobile-nav">
+      <button class="active" data-view="dashboard" onclick="showView('dashboard')">Home</button>
+      <button data-view="intelligence" onclick="showView('intelligence')">AI</button>
+      <button data-view="crm" onclick="showView('crm')">CRM</button>
+      <button data-view="sales" onclick="showView('sales')">Sales</button>
+      <button data-view="finance" onclick="showView('finance')">Finance</button>
+      <button data-view="operations" onclick="showView('operations')">Ops</button>
+    </nav>
+  </section>
+
+  <script src="/static/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/static/sw.js").catch(() => {});
+    }
+  </script>
+</body>
+</html>

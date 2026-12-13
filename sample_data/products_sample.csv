@@ -1,0 +1,4 @@
+sku,name,item_type,unit_price,cost_price,tax_rate,stock_qty,reorder_point
+NX-101,Cloud Billing Terminal,product,14500,9500,18,12,4
+NX-102,Handheld Scanner,product,3200,1900,18,2,5
+NX-201,Quarterly Advisory Retainer,service,18000,4000,18,0,0
